@@ -6,6 +6,7 @@ use AltDesign\AltRedirect\Events\RedirectCreated;
 use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Statamic\Facades\User;
 
 class Redirect extends Model
 {
@@ -27,6 +28,10 @@ class Redirect extends Model
 
 	protected static function booted(): void
 	{
+		self::creating(static function (Redirect $redirect): void {
+			$redirect->created_by ??= self::currentUserId();
+		});
+
 		self::created(static function (Redirect $redirect): void {
 			RedirectCreated::dispatch($redirect);
 		});
@@ -52,6 +57,11 @@ class Redirect extends Model
 		]);
 
 		return $redirect;
+	}
+
+	public static function currentUserId(): ?string
+	{
+		return User::current()?->id();
 	}
 
 	public static function getByFromMd5(string $from): ?Redirect

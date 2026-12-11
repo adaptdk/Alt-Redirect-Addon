@@ -56,6 +56,9 @@ class EntrySavedUpdateRedirect
 						'redirect_type' => RedirectType::MOVED_PERMANENTLY->value,
 						'sites' => $event->entry->sites(),
 						'is_regex' => false,
+						'created_by' => Redirect::currentUserId(),
+						'created_at' => now(),
+						'updated_at' => now(),
 					]);
 			}
 
