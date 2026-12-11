@@ -34,7 +34,7 @@ class EntrySavedUpdateRedirect
 			// Update all the original slugs redirects
 			Redirect::query()
 				->where('from', $originalUri)
-				->update(['from' => $newUri]);
+				->update(['from' => $newUri, 'from_md5' => md5($newUri)]);
 
 			if (config('alt-redirect.events.entry.create_redirect_from_old_to_new_uri', false)) {
 				// Remove all loops created potentially created by the "from change above

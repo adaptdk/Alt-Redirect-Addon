@@ -39,11 +39,13 @@ class Redirect extends Model
 		array|Collection $sites,
 		?bool $isRegex = false,
 	): Redirect {
+		$from = ltrim($from, '/');
+
 		$redirect = new Redirect();
 		$redirect->fill([
 			'from_md5' => md5($from),
 			'is_regex' => $isRegex,
-			'from' => ltrim($from, '/'),
+			'from' => $from,
 			'to' => ltrim($to, '/'),
 			'redirect_type' => $redirectType,
 			'sites' => $sites,

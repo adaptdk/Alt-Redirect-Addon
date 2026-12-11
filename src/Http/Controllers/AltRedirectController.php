@@ -80,7 +80,6 @@ class AltRedirectController
 		$fields = $fields->addValues($values);
 		$fields->validate();
 
-		$fromMd5 = md5($request->get('from'));
 		$redirect = Redirect::make(
 			from: $request->get('from'),
 			to: $request->get('to'),
@@ -93,7 +92,7 @@ class AltRedirectController
 			return response()->json($message, 422);
 		}
 
-		Redirect::query()->updateOrCreate(['from_md5' => $fromMd5], $redirect->toArray());
+		Redirect::query()->updateOrCreate(['from_md5' => $redirect->from_md5], $redirect->toArray());
 
 		$fields = $fields->addValues([]);
 		$fields = $fields->preProcess();
@@ -159,7 +158,6 @@ class AltRedirectController
 
 		return DB::transaction(function () use ($redirects) {
 			foreach ($redirects as $key => $redirect) {
-				$fromMd5 = md5($redirect['from']);
 				$redirect = Redirect::make(
 					from: $redirect['from'],
 					to: $redirect['to'],
@@ -173,7 +171,7 @@ class AltRedirectController
 					return response()->json([$key => $message], 422);
 				}
 
-				Redirect::query()->updateOrCreate(['from_md5' => $fromMd5], $redirect->toArray());
+				Redirect::query()->updateOrCreate(['from_md5' => $redirect->from_md5], $redirect->toArray());
 			}
 
 			DB::commit();
